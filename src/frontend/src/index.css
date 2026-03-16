@@ -1,0 +1,173 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 14 20 40;
+    --foreground: 220 40 98;
+    --card: 16 22 48;
+    --card-foreground: 220 40 98;
+    --popover: 14 20 40;
+    --popover-foreground: 220 40 98;
+    --primary: 59 80 246;
+    --primary-foreground: 220 40 98;
+    --secondary: 20 28 55;
+    --secondary-foreground: 220 40 96;
+    --muted: 20 28 55;
+    --muted-foreground: 220 15 65;
+    --accent: 45 70 240;
+    --accent-foreground: 220 40 98;
+    --destructive: 0 84 60;
+    --destructive-foreground: 220 40 98;
+    --border: 220 20 22;
+    --input: 220 20 22;
+    --ring: 59 80 246;
+    --radius: 0.75rem;
+
+    /* Custom design tokens */
+    --bg-base: oklch(7% 0.03 245);
+    --bg-section: oklch(9% 0.04 245);
+    --bg-card: oklch(11% 0.05 245);
+    --bg-card-hover: oklch(13% 0.06 245);
+    --blue-primary: oklch(55% 0.22 255);
+    --blue-accent: oklch(62% 0.2 255);
+    --blue-glow: oklch(60% 0.25 255);
+    --blue-subtle: oklch(40% 0.12 255);
+    --text-primary: oklch(95% 0.02 245);
+    --text-secondary: oklch(70% 0.05 245);
+    --text-muted: oklch(50% 0.04 245);
+    --green-wa: oklch(55% 0.18 145);
+    --green-wa-hover: oklch(50% 0.18 145);
+    --border-subtle: oklch(20% 0.06 245);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-glow-blue {
+    text-shadow: 0 0 40px oklch(60% 0.25 255 / 0.6), 0 0 80px
+      oklch(60% 0.25 255 / 0.3);
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 30px oklch(60% 0.25 255 / 0.4), 0 0 60px
+      oklch(60% 0.25 255 / 0.2);
+  }
+
+  .glow-blue-sm {
+    box-shadow: 0 0 15px oklch(60% 0.25 255 / 0.3), 0 0 30px
+      oklch(60% 0.25 255 / 0.15);
+  }
+
+  .card-border {
+    border: 1px solid oklch(25% 0.08 245);
+  }
+
+  .card-border-blue {
+    border: 1px solid oklch(55% 0.22 255 / 0.6);
+  }
+
+  .bg-base {
+    background-color: var(--bg-base);
+  }
+  .bg-section {
+    background-color: var(--bg-section);
+  }
+  .bg-card-dark {
+    background-color: var(--bg-card);
+  }
+
+  .pulse-ring {
+    animation: pulse-ring 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-ring {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 oklch(50% 0.2 145 / 0.5);
+    }
+    50% {
+      box-shadow: 0 0 0 10px oklch(50% 0.2 145 / 0);
+    }
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, oklch(95% 0.02 245), oklch(62% 0.2 255));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-heading {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    color: oklch(95% 0.02 245);
+  }
+
+  .section-heading span {
+    color: oklch(62% 0.2 255);
+  }
+
+  .btn-wa {
+    background-color: var(--green-wa);
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+
+  .btn-wa:hover {
+    background-color: var(--green-wa-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px oklch(50% 0.2 145 / 0.35);
+  }
+
+  .btn-blue {
+    background-color: var(--blue-primary);
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+
+  .btn-blue:hover {
+    background-color: var(--blue-accent);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px oklch(55% 0.22 255 / 0.4);
+  }
+}
